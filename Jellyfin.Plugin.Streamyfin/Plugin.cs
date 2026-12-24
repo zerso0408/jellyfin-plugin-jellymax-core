@@ -61,7 +61,10 @@ public class StreamyfinPlugin : BasePlugin<PluginConfiguration>, IHasWebPages
     public GlobalConfigurationStore Settings { get; }
 
     /// <inheritdoc />
-    public override string Name => "Streamyfin";
+    public override string Name => "JellyMax Core";
+
+    /// <inheritdoc />
+    public override string Description => "Fork des Streamyfin-Plugins für die JellyMax-App: Einstellungen, Geräte und Benachrichtigungen.";
 
     // The namespace the pages are embedded under. Taken from the type rather than
     // assigned in the constructor, so the page list answers without a running server and
@@ -161,7 +164,7 @@ public class StreamyfinPlugin : BasePlugin<PluginConfiguration>, IHasWebPages
     /// <summary>
     /// The label the dashboard shows for the plugin's entry.
     /// </summary>
-    internal const string MenuDisplayName = "Streamyfin";
+    internal const string MenuDisplayName = "JellyMax Core";
 
     /// <summary>
     /// The dashboard's icon for that entry.
