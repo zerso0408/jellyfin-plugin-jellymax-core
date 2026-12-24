@@ -46,6 +46,8 @@
   <ItemGroup>
       <None Remove="Pages\**\*" />
       <EmbeddedResource Include="Pages\**\*" />
+      <!-- JellyMax Core hides the Yaml tab, the only user of the editor: 15 MB less in the DLL. -->
+      <EmbeddedResource Remove="Pages\Libraries\monaco-editor.bundle.js;Pages\Libraries\yaml.worker.js;Pages\Libraries\json.worker.js;Pages\Libraries\editor.worker.js" />
       <!-- The app's settings and their defaults, read from its source, for the form's Reset. -->
       <EmbeddedResource Include="AppSettingsManifest.json" />
 

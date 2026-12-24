@@ -92,6 +92,8 @@ public class StreamyfinPlugin : BasePlugin<PluginConfiguration>, IHasWebPages
     /// Their code stays in the project so that upstream merges stay clean; only the entries
     /// are left out of the dashboard.
     /// </summary>
+    internal static bool ServeEditorBundle => false;
+
     internal static readonly string[] HiddenPages = ["Home", "Home.js", "Yaml", "Yaml.js"];
 
     private List<PluginPageInfo> _pages () =>
@@ -285,29 +287,34 @@ public class StreamyfinPlugin : BasePlugin<PluginConfiguration>, IHasWebPages
         // region libraries
 
         // region monaco-editor
-        yield return new PluginPageInfo
+        // Only the Yaml tab uses the editor, and this fork hides that tab (HiddenPages), so the
+        // 15 MB of it is neither embedded (see the csproj) nor served.
+        if (ServeEditorBundle)
         {
-            Name = "yaml.worker.js",
-            EmbeddedResourcePath = _prefix + ".Pages.Libraries.yaml.worker.js"
-        };
+            yield return new PluginPageInfo
+            {
+                Name = "yaml.worker.js",
+                EmbeddedResourcePath = _prefix + ".Pages.Libraries.yaml.worker.js"
+            };
         
-        yield return new PluginPageInfo
-        {
-            Name = "json.worker.js",
-            EmbeddedResourcePath = _prefix + ".Pages.Libraries.json.worker.js"
-        };
+            yield return new PluginPageInfo
+            {
+                Name = "json.worker.js",
+                EmbeddedResourcePath = _prefix + ".Pages.Libraries.json.worker.js"
+            };
                 
-        yield return new PluginPageInfo
-        {
-            Name = "editor.worker.js",
-            EmbeddedResourcePath = _prefix + ".Pages.Libraries.editor.worker.js"
-        };
+            yield return new PluginPageInfo
+            {
+                Name = "editor.worker.js",
+                EmbeddedResourcePath = _prefix + ".Pages.Libraries.editor.worker.js"
+            };
 
-        yield return new PluginPageInfo
-        {
-            Name = "monaco-editor.bundle.js",
-            EmbeddedResourcePath = _prefix + ".Pages.Libraries.monaco-editor.bundle.js"
-        };
+            yield return new PluginPageInfo
+            {
+                Name = "monaco-editor.bundle.js",
+                EmbeddedResourcePath = _prefix + ".Pages.Libraries.monaco-editor.bundle.js"
+            };
+        }
         // endregion monaco-editor
 
         yield return new PluginPageInfo

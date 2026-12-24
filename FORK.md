@@ -57,3 +57,13 @@ Nicht angepasst: `crowdin.yml` (braucht Zugangsdaten des Originals), `app-parity
 Der Fork hat dieselbe Plugin-ID wie das Original. Jellyfin nimmt aus allen eingetragenen Repositories die
 höchste Version, die des Forks muss deshalb über der des Originals liegen. Bei jedem Merge der Upstream-
 Version prüfen.
+
+## Was diese Fork gegenüber dem Original anders macht
+
+- **Tabs Home und Yaml** sind aus dem Dashboard entfernt (`HiddenPages` in `Plugin.cs`, `HIDDEN_TABS` in
+  `Pages/shared.js`). Die Startseite kommt über Home Screen Sections, Einstellungen über den Tab Application.
+  Der Editor (Monaco, 15 MB) wird nicht mehr eingebettet (`csproj`, `ServeEditorBundle`).
+- **`JellyMax/JellyMaxBridge.cs`** ist die feste Schnittstelle für das Plugin Push Notifications (Geräte lesen,
+  tote Tokens entfernen). `JellyMaxBridgeTests` hält Namen und Signaturen fest. Nicht umbenennen.
+- **Benachrichtigungen:** Die Ereignisse „Neu hinzugefügt“ und „Titel verfügbar“ des Core bleiben aus, sonst
+  kommen sie zusätzlich zu denen von Push Notifications.
