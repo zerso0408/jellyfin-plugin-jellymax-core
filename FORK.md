@@ -17,6 +17,11 @@ und die Version. **Alles andere bleibt absichtlich unverändert**, weil andere T
 
 Der Anzeigename dient im Code nirgends als Schlüssel für Konfigurationsdatei oder Datenordner.
 
+## README
+
+Die README des Originals liegt unter `docs/upstream/streamyfin-README.md`, die `README.md` im Hauptordner ist
+eigenständig. Bei einem Merge-Konflikt dort: `git checkout --ours README.md`.
+
 ## Änderungen vom Original holen
 
 Auf GitHub: **Sync fork → Update branch**. Bei Konflikten, oder lokal:
