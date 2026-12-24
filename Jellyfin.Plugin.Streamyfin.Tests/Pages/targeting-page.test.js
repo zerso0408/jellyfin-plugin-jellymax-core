@@ -20,8 +20,8 @@ describe("what the page says when a save is refused", () => {
     test("a body that is not a sentence falls back", async () => {
         const problem = JSON.stringify({ title: "One or more validation errors occurred.", status: 400 });
 
-        expect(await refusal(refused(400, problem))).toBe("Streamyfin could not save that. The server log has the reason.");
-        expect(await refusal(refused(500, "Error processing request."))).toBe("Streamyfin could not save that. The server log has the reason.");
+        expect(await refusal(refused(400, problem))).toBe("JellyMax Core could not save that. The server log has the reason.");
+        expect(await refusal(refused(500, "Error processing request."))).toBe("JellyMax Core could not save that. The server log has the reason.");
     });
 
     test("an error thrown in the page keeps its own message", async () => {

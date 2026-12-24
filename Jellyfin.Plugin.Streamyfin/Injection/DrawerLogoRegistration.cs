@@ -48,7 +48,7 @@ public class DrawerLogoRegistration : IScheduledTask
     }
 
     /// <inheritdoc />
-    public string Name => "Streamyfin drawer logo";
+    public string Name => "JellyMax Core drawer logo";
 
     /// <inheritdoc />
     public string Key => "Jellyfin.Plugin.Streamyfin.DrawerLogo";

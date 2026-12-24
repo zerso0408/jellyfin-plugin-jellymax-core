@@ -31,7 +31,7 @@ export const setCount = (said) => Object.values(said).filter((one) => one?.enabl
 // fallback for every refusal: a name in use, a value out of bounds. Anything that is not a
 // sentence still reads as the fallback.
 export const refusal = async (error) => {
-    const fallback = error?.message ?? "Streamyfin could not save that. The server log has the reason.";
+    const fallback = error?.message ?? "JellyMax Core could not save that. The server log has the reason.";
     const response = typeof error?.text === "function" ? error : error?.response;
     const body = await response?.text?.().catch(() => null);
 

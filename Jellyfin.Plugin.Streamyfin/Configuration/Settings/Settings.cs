@@ -756,7 +756,7 @@ public class Settings
     public Lockable<string>? jellyseerrServerUrl { get; set; }
 
     [NotNull]
-    [Display(Name = "Seerr API key", Description = "Seerr admin API key (Seerr Settings > General). Lets Streamyfin sign each user in to Seerr without a password. **Warning: every authenticated Jellyfin user on this server can read this key and it grants full admin access to the Seerr API. Only set it if you trust all of your users.** Requires a Seerr version with the /user/jellyfin/{id} route.")]
+    [Display(Name = "Seerr API key", Description = "Seerr admin API key (Seerr Settings > General). Lets the app sign each user in to Seerr without a password. **Warning: every authenticated Jellyfin user on this server can read this key and it grants full admin access to the Seerr API. Only set it if you trust all of your users.** Requires a Seerr version with the /user/jellyfin/{id} route.")]
     [Secret]
     [SettingScope("Plugins", Group = "Seerr")]
     [AlsoKnownAs("seerrApiKey")]
@@ -847,7 +847,7 @@ public class Settings
     // not know yet. No default: the app follows the receiver its build names until the
     // user, or a lock here, picks one.
     [NotNull]
-    [Display(Name = "Cast receiver", Description = "The Streamyfin receiver a cast launches. Beta gets every change first and can break. Left empty, each device follows the receiver its app version names")]
+    [Display(Name = "Cast receiver", Description = "The JellyMax receiver a cast launches. Beta gets every change first and can break. Left empty, each device follows the receiver its app version names")]
     [SettingScope("Playback controls", Group = "Cast")]
     [Choices(typeof(CastReceiverChannels))]
     public Lockable<string>? castReceiverChannel { get; set; }

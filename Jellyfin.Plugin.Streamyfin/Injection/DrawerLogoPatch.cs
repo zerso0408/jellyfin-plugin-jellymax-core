@@ -67,9 +67,8 @@ public static class DrawerLogoPatch
     private const string Marker = "streamyfin-drawer-logo";
 
     /// <summary>
-    /// The logo drawn the way the drawer's Material icons are: one colour, on their 24 px
-    /// grid, its outline at their 2 px. The play triangle as a line, the wave filled below
-    /// it.
+    /// The JellyMax mark drawn the way the drawer's Material icons are: one colour, on their 24 px
+    /// grid. A skewed bar and a play triangle, both filled.
     /// </summary>
     /// <remarks>
     /// The logo in colour, which this used to show, was the only coloured thing in a list of
@@ -79,9 +78,8 @@ public static class DrawerLogoPatch
     /// </remarks>
     internal const string Mark =
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">"
-        + "<defs><clipPath id=\"in\"><path d=\"M8.83 4.04L18.63 9.36A3 3 0 0 1 18.63 14.64L8.83 19.96A3 3 0 0 1 4.4 17.33L4.4 6.67A3 3 0 0 1 8.83 4.04Z\"/></clipPath></defs>"
-        + "<path d=\"M8.83 4.04L18.63 9.36A3 3 0 0 1 18.63 14.64L8.83 19.96A3 3 0 0 1 4.4 17.33L4.4 6.67A3 3 0 0 1 8.83 4.04Z\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" stroke-linejoin=\"round\"/>"
-        + "<path d=\"M4.4 10.67C6.8 9.67 8.8 10.07 10.8 11.97S14.95 15.16 17.95 15.01L21.95 23.01L0.4 23.01L0.4 10.67Z\" clip-path=\"url(#in)\"/>"
+        + "<path d=\"M3.2 5.6Q3.2 4.6 4.1 5.1L8.1 7.4Q8.6 7.7 8.6 8.3L8.6 15.7Q8.6 16.3 8.1 16.6L4.1 18.9Q3.2 19.4 3.2 18.4Z\"/>"
+        + "<path d=\"M10.8 7.2Q10.8 6.2 11.7 6.7L20.3 11.2Q21.1 11.7 20.3 12.2L11.7 16.9Q10.8 17.4 10.8 16.4Z\"/>"
         + "</svg>";
 
     /// <summary>

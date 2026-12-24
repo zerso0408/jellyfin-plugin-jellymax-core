@@ -55,7 +55,7 @@ describe("confirmed", () => {
         };
 
         expect(await confirmed("Delete the group?")).toBe(false);
-        expect(asked).toEqual([{ message: "Delete the group?", title: "Streamyfin" }]);
+        expect(asked).toEqual([{ message: "Delete the group?", title: "JellyMax Core" }]);
 
         window.Dashboard.confirm = (message, title, callback) => callback(true);
 

@@ -74,7 +74,7 @@ export const confirmed = (message) => new Promise((resolve) => {
     // therefore read every cancelled question as a yes: deleting a settings group went
     // ahead when the administrator clicked Cancel. The promise shape is still handled, for
     // a dashboard that has one and ignores the callback.
-    const returned = window.Dashboard.confirm(message, "Streamyfin", (yes) => answer(yes !== false));
+    const returned = window.Dashboard.confirm(message, "JellyMax Core", (yes) => answer(yes !== false));
 
     if (typeof returned?.then === "function") {
         returned.then(() => answer(true), () => answer(false));
