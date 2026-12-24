@@ -1,7 +1,7 @@
 # Dieser Fork: JellyMax Core
 
 Fork von [streamyfin/jellyfin-plugin-streamyfin](https://github.com/streamyfin/jellyfin-plugin-streamyfin)
-mit eigenen Änderungen auf `develop` (Standardzweig des Forks, wie im Original). Im Dashboard heißt das Plugin **JellyMax Core**. Installiert wird es über
+mit eigenen Änderungen auf **`main`**. `develop` im Fork bleibt ein reiner Spiegel von `upstream/develop` und wird nie geändert, damit sich Upstream-Änderungen einfach ansehen und übernehmen lassen. Im Dashboard heißt das Plugin **JellyMax Core**. Installiert wird es über
 das Repository aus [jellyfin-plugins](https://github.com/zerso0408/jellyfin-plugins).
 
 ## Was sich gegenüber dem Original ändert
@@ -24,12 +24,14 @@ eigenständig. Bei einem Merge-Konflikt dort: `git checkout --ours README.md`.
 
 ## Änderungen vom Original holen
 
-Auf GitHub: **Sync fork → Update branch**. Bei Konflikten, oder lokal:
+Auf GitHub: **Sync fork → Update branch** für `develop` (der Spiegel). Dann in `main` übernehmen, lokal:
 
 ```bash
 git fetch upstream
-git merge upstream/main    # Release-Stand; upstream/develop ist der Entwicklungsstand
-git push
+git checkout main
+git merge upstream/develop   # in main; develop selbst nur auf den Upstream-Stand vorspulen
+git push origin main
+# den Spiegel nachziehen: git push origin upstream/develop:develop
 ```
 
 In einem neuen Klon fehlt `upstream` noch:
@@ -43,11 +45,7 @@ Auf dem Mac `git -c core.autocrlf=true` verwenden, falls die Arbeitskopie Window
 ## Neue Version veröffentlichen
 
 Das Holen allein veröffentlicht nichts. Ein Release baut GitHub Actions (`release.yml`, von Hand starten:
-**Actions → Release → Run workflow**, Zweig `main`). Dafür muss `main` den Stand von `develop` haben:
-
-```bash
-git push origin develop:main
-```
+**Actions → Release → Run workflow**, Zweig `main`). Er läuft auf `main`, dem Zweig mit den JellyMax-Änderungen.
 
 `release.yml` baut die Zips für Jellyfin 10.11 und 12, legt Tag und Release in diesem Fork an und trägt beide
 Builds in `manifest.json` auf `main` ein. Die Version ergibt sich aus den Tags (`0.71.0.0` ist der letzte

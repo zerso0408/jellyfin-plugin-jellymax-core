@@ -65,7 +65,7 @@ bun install && bun test                                    # Tests der Dashboard
 
 ## Neue Version veröffentlichen
 
-Auf GitHub **Actions → Release → Run workflow** (Zweig `main`; `git push origin develop:main` vorher). Die Version
+Auf GitHub **Actions → Release → Run workflow** (Zweig `main`). Die Version
 zählt aus den Tags weiter. Das Verfahren, Upstream-Änderungen zu holen, steht in [FORK.md](FORK.md).
 
 ## Herkunft und Lizenz
