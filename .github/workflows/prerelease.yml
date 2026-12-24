@@ -217,7 +217,7 @@ jobs:
           SHA: ${{ needs.version.outputs.sha }}
         run: |
           set -euo pipefail
-          git config user.name 'streamyfin'
+          git config user.name 'jellymax-core'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
           tag="unstable-${VERSION}"

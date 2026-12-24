@@ -31,8 +31,8 @@ JELLYFIN_TARGET ?= jf12
 TFM = $(shell dotnet msbuild Jellyfin.Plugin.Streamyfin -getProperty:TargetFramework -p:JellyfinTarget=$(JELLYFIN_TARGET) -nologo)
 export JELLYFIN_ABI = $(shell dotnet msbuild Jellyfin.Plugin.Streamyfin -getProperty:JellyfinAbi -p:JellyfinTarget=$(JELLYFIN_TARGET) -nologo)
 
-export GITHUB_REPO := streamyfin/jellyfin-plugin-streamyfin
-export FILE := streamyfin-$(VERSION)-$(JELLYFIN_TARGET).zip
+export GITHUB_REPO := zerso0408/jellyfin-plugin-jellymax-core
+export FILE := jellymax-core-$(VERSION)-$(JELLYFIN_TARGET).zip
 
 # The tag the release lives under, which is not always the version. An unstable tag
 # must not look like a release tag: next-version.js finds the last release with

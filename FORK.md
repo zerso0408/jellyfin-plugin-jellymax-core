@@ -37,10 +37,23 @@ Auf dem Mac `git -c core.autocrlf=true` verwenden, falls die Arbeitskopie Window
 
 ## Neue Version veröffentlichen
 
-Das Holen allein veröffentlicht nichts, solange die Version gleich bleibt. `AssemblyVersion` und `FileVersion`
-in `Jellyfin.Plugin.Streamyfin/Jellyfin.Plugin.Streamyfin.csproj` ändern und auf `develop` pushen. Die Release-
-Workflows und `manifest.json` stammen noch vom Original und sind noch nicht auf diesen Fork angepasst.
+Das Holen allein veröffentlicht nichts. Ein Release baut GitHub Actions (`release.yml`, von Hand starten:
+**Actions → Release → Run workflow**, Zweig `main`). Dafür muss `main` den Stand von `develop` haben:
+
+```bash
+git push origin develop:main
+```
+
+`release.yml` baut die Zips für Jellyfin 10.11 und 12, legt Tag und Release in diesem Fork an und trägt beide
+Builds in `manifest.json` auf `main` ein. Die Version ergibt sich aus den Tags (`0.71.0.0` ist der letzte
+des Originals), leer gelassen zählt der Workflow weiter. `prerelease.yml` macht dasselbe nach
+`manifest-unstable.json`.
+
+Angepasst gegenüber dem Original: `GITHUB_REPO` und Zip-Name im `Makefile`, Name, Eigentümer und Bild in beiden
+Manifesten (die Versionsliste ist leer, Einträge des Originals würden auf dessen Zips zeigen), `logo.png`.
+Nicht angepasst: `crowdin.yml` (braucht Zugangsdaten des Originals), `app-parity.yml` und `scripts/trial`
+(lesen das Original), die README.
 
 Der Fork hat dieselbe Plugin-ID wie das Original. Jellyfin nimmt aus allen eingetragenen Repositories die
-höchste Version, die des Forks muss deshalb über der des Originals liegen (Original zuletzt 0.71.0.0,
-Fork 0.71.0.1). Bei jedem Merge der Upstream-Version prüfen und die Fork-Version darüber setzen.
+höchste Version, die des Forks muss deshalb über der des Originals liegen. Bei jedem Merge der Upstream-
+Version prüfen.
