@@ -9,6 +9,22 @@
         "imageUrl": "https://raw.githubusercontent.com/zerso0408/jellyfin-plugin-jellymax-core/main/logo.png",
         "versions": [
             {
+                "version": "0.74.0.0",
+                "changelog": "- See the full changelog at [GitHub](https://github.com/zerso0408/jellyfin-plugin-jellymax-core/releases/tag/0.74.0.0)\n",
+                "targetAbi": "12.0.0.0",
+                "sourceUrl": "https://github.com/zerso0408/jellyfin-plugin-jellymax-core/releases/download/0.74.0.0/jellymax-core-0.74.0.0-jf12.zip",
+                "checksum": "ad995706844ee02dc02efda05f562e79",
+                "timestamp": "2026-12-24T10:50:38Z"
+            },
+            {
+                "version": "0.74.0.0",
+                "changelog": "- See the full changelog at [GitHub](https://github.com/zerso0408/jellyfin-plugin-jellymax-core/releases/tag/0.74.0.0)\n",
+                "targetAbi": "10.11.9.0",
+                "sourceUrl": "https://github.com/zerso0408/jellyfin-plugin-jellymax-core/releases/download/0.74.0.0/jellymax-core-0.74.0.0-jf11.zip",
+                "checksum": "b02c8840ac7cd8860b2bc03f282644b0",
+                "timestamp": "2026-12-24T10:50:37Z"
+            },
+            {
                 "version": "0.73.0.0",
                 "changelog": "- See the full changelog at [GitHub](https://github.com/zerso0408/jellyfin-plugin-jellymax-core/releases/tag/0.73.0.0)\n",
                 "targetAbi": "12.0.0.0",
