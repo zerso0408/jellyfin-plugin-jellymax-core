@@ -393,8 +393,9 @@ export const setYamlConfig = (value, at) => {
 
 // region helpers
 export const setPage = (resource) => {
-    const tabs = StreamyfinTabs();
-    
+    // A hidden page is not served, but its code still runs under test and must find its tab.
+    const tabs = HIDDEN_TABS.includes(resource) ? declaredTabs() : StreamyfinTabs();
+
     const index = tabs.findIndex(tab => tab.resource === resource);
 
     if (index === -1) {
@@ -626,7 +627,11 @@ export const keyedEventListener = (el, type, listener) => {
 }
 // endregion helpers
 
-export const StreamyfinTabs = () => [
+// JellyMax Core: the Home tab is replaced by Home Screen Sections and the Yaml editor is
+// not offered. Their pages are not served either (HiddenPages in Plugin.cs).
+const HIDDEN_TABS = ["Home", "Yaml"];
+
+const declaredTabs = () => [
     {
         href: "configurationpage?name=Application",
         resource: "Application",
@@ -658,6 +663,8 @@ export const StreamyfinTabs = () => [
         name: "Yaml Editor"
     },
 ];
+
+export const StreamyfinTabs = () => declaredTabs().filter((tab) => !HIDDEN_TABS.includes(tab.resource));
 
 // region on Shared init
 if (!window.Streamyfin?.shared) {

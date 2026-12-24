@@ -86,7 +86,18 @@ public class StreamyfinPlugin : BasePlugin<PluginConfiguration>, IHasWebPages
     /// </summary>
     public static StreamyfinPlugin? Instance { get; private set; }
 
+    /// <summary>
+    /// Pages this fork does not serve. The Home tab is replaced by Home Screen Sections, which
+    /// the JellyMax app reads directly, and the Yaml tab writes the same settings by hand.
+    /// Their code stays in the project so that upstream merges stay clean; only the entries
+    /// are left out of the dashboard.
+    /// </summary>
+    internal static readonly string[] HiddenPages = ["Home", "Home.js", "Yaml", "Yaml.js"];
+
     private List<PluginPageInfo> _pages () =>
+        _declaredPages().Where(page => !HiddenPages.Contains(page.Name, StringComparer.Ordinal)).ToList();
+
+    private List<PluginPageInfo> _declaredPages () =>
     [
         new()
         {

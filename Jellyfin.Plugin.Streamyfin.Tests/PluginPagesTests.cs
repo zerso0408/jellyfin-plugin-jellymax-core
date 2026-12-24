@@ -53,6 +53,21 @@ public class PluginPagesTests
     }
 
     /// <summary>
+    /// JellyMax Core leaves the Home and Yaml tabs out of the dashboard.
+    /// </summary>
+    [Theory]
+    [InlineData("Home")]
+    [InlineData("Yaml")]
+    public void TheHiddenPageIsNotServed(string name)
+    {
+        var plugin = (IHasWebPages)FormatterServices_CreateUninitialized();
+        var served = plugin.GetPages().Select(page => page.Name).ToArray();
+
+        Assert.DoesNotContain(name, served);
+        Assert.DoesNotContain(name + ".js", served);
+    }
+
+    /// <summary>
     /// The pages that carry the admin interface are all served. Enumerating the plugin's
     /// own list proves each path exists; it cannot prove a page was never dropped from
     /// it, and a tab that quietly stops being registered is exactly as invisible as one
@@ -63,7 +78,6 @@ public class PluginPagesTests
     [InlineData("Targeting")]
     [InlineData("Notifications")]
     [InlineData("Other")]
-    [InlineData("Yaml")]
     public void ThePageIsServed(string name)
     {
         var plugin = (IHasWebPages)FormatterServices_CreateUninitialized();

@@ -121,7 +121,7 @@ describe("saving the start page", () => {
     test("sends nothing when no configuration was read, and says why", async () => {
         const view = await open(undefined);
 
-        choose(view, "Home");
+        choose(view, "Other");
         await save(view);
 
         expect(server.posts).toEqual([]);
@@ -131,11 +131,11 @@ describe("saving the start page", () => {
     test("stores it, and nothing is left to save", async () => {
         const view = await open(HELD);
 
-        choose(view, "Home");
+        choose(view, "Other");
         expect(summary(view)).toBe("Start page changed");
         await save(view);
 
-        expect(server.stored()).toEqual({ settings: {}, other: { homePage: "Home" } });
+        expect(server.stored()).toEqual({ settings: {}, other: { homePage: "Other" } });
         expect(summary(view)).toBe("Nothing to save");
         expect(view.querySelector("#save-other-btn").disabled).toBe(true);
     });
@@ -143,7 +143,7 @@ describe("saving the start page", () => {
     test("chosen again as it was, there is nothing to save", async () => {
         const view = await open(HELD);
 
-        choose(view, "Home");
+        choose(view, "Other");
         choose(view, "Application");
 
         expect(summary(view)).toBe("Nothing to save");
@@ -156,7 +156,7 @@ describe("saving the start page", () => {
             const view = await open(HELD);
             const release = server.hold();
 
-            choose(view, "Home");
+            choose(view, "Other");
             view.querySelector("#save-other-btn").click();
             choose(view, resource);
             const whileOnItsWay = view.querySelector("#save-other-btn").disabled;
@@ -164,7 +164,7 @@ describe("saving the start page", () => {
             await settle();
 
             expect(server.posts).toHaveLength(1);
-            expect(server.stored().other.homePage).toBe("Home");
+            expect(server.stored().other.homePage).toBe("Other");
             expect(whileOnItsWay).toBe(true);
             expect(select(view).value).toBe(resource);
             expect(summary(view)).toBe("Start page changed");
@@ -180,7 +180,7 @@ describe("saving the start page", () => {
         const release = server.hold();
         server.refuses = "No.";
 
-        choose(view, "Home");
+        choose(view, "Other");
         view.querySelector("#save-other-btn").click();
         choose(view, "Application");
         release();
@@ -193,7 +193,7 @@ describe("saving the start page", () => {
     // tab stored it, and a Yaml text that was refused took it off the page (#284).
     test("one not saved stays here: another tab's save does not send it, a refused Yaml text leaves it", async () => {
         const view = await open(HELD);
-        choose(view, "Home");
+        choose(view, "Other");
 
         expect(await shared.saveConfigWith((config) => ({ ...config, settings: { forwardSkipTime: { locked: false, value: 10 } } }))).toBe(true);
         expect(server.stored().other.homePage).toBe("Application");
@@ -201,26 +201,26 @@ describe("saving the start page", () => {
         server.elsewhere((config) => { config.settings.forwardSkipTime.value = 60; });
         expect(await shared.saveYamlConfig("settings: {}\n")).toBe(false);
 
-        expect(select(view).value).toBe("Home");
+        expect(select(view).value).toBe("Other");
         expect(summary(view)).toBe("Start page changed");
         await save(view);
-        expect(server.stored().other.homePage).toBe("Home");
+        expect(server.stored().other.homePage).toBe("Other");
         expect(server.stored().settings.forwardSkipTime.value).toBe(60);
     });
 
     test("one chosen elsewhere too is said before it is replaced", async () => {
         const view = await open(HELD);
-        choose(view, "Home");
+        choose(view, "Other");
         server.elsewhere((config) => { config.other.homePage = "Targeting"; });
 
         await save(view);
         expect(server.stored().other.homePage).toBe("Targeting");
         expect(alerts).toHaveLength(1);
         expect(alerts[0]).toContain("also changed and saved elsewhere");
-        expect(select(view).value).toBe("Home");
+        expect(select(view).value).toBe("Other");
 
         await save(view);
-        expect(server.stored().other.homePage).toBe("Home");
+        expect(server.stored().other.homePage).toBe("Other");
         expect(alerts).toHaveLength(1);
     });
 
@@ -240,7 +240,7 @@ describe("saving the start page", () => {
         const release = server.hold();
         server.lost = true;
 
-        choose(view, "Home");
+        choose(view, "Other");
         view.querySelector("#save-other-btn").click();
         choose(view, "Notifications");
         release();
